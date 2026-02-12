@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vuoi essere la mia Valentina? 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            background: linear-gradient(135deg, #fff5f7 0%, #ffe4ec 50%, #ffcdd2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* === ANIMAZIONE BACKGROUND HEARTS === */
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-100vh) translateX(50px);
+                opacity: 0;
+            }
+        }
+
+        .heart-bg {
+            position: fixed;
+            font-size: 2rem;
+            pointer-events: none;
+            animation: floatHeart linear infinite;
+        }
+
+        /* === CONTAINER PRINCIPALE === */
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            padding: 1.5rem;
+            z-index: 10;
+            width: 100%;
+            max-width: 500px;
+            animation: fadeInContainer 0.8s ease-out;
+        }
+
+        @keyframes fadeInContainer {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* === IMMAGINE CENTRALE === */
+        .image-wrapper {
+            width: 100%;
+            max-width: 350px;
+            aspect-ratio: 1;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(227, 29, 35, 0.2);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            animation: scaleInImage 0.8s ease-out;
+        }
+
+        @keyframes scaleInImage {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .image-wrapper:hover {
+            transform: scale(1.05);
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* === TESTO PRINCIPALE === */
+        .text-section {
+            text-align: center;
+            animation: fadeInText 1s ease-out 0.3s both;
+        }
+
+        @keyframes fadeInText {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .main-question {
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            font-weight: 600;
+            color: #c2185b;
+            line-height: 1.3;
+            letter-spacing: 0.5px;
+        }
+
+        /* === BOTTONI === */
+        .buttons-container {
+            display: flex;
+            gap: 1rem;
+            width: 100%;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInButtons 1s ease-out 0.5s both;
+        }
+
+        @keyframes fadeInButtons {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            user-select: none;
+            min-width: 100px;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #e31b23 0%, #c2185b 100%);
+            color: white;
+            position: relative;
+            z-index: 50;
+        }
+
+        .btn-yes:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(227, 29, 35, 0.4);
+        }
+
+        .btn-yes:active {
+            transform: translateY(-1px);
+        }
+
+        .btn-no {
+            background: linear-gradient(135deg, #f48fb1 0%, #ec407a 100%);
+            color: white;
+            position: relative;
+            z-index: 15;
+        }
+
+        .btn-no:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(244, 143, 177, 0.4);
+        }
+
+        /* === ANIMAZIONE DI CELEBRAZIONE === */
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            font-size: 1.5rem;
+            animation: confetti-fall 2.5s ease-in forwards;
+        }
+
+        /* === MESSAGGIO DI SUCCESSO === */
+        .success-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            text-align: center;
+            animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: none;
+        }
+
+        @keyframes popIn {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.5);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .success-message h1 {
+            font-size: 2.5rem;
+            color: #c2185b;
+            margin-bottom: 1rem;
+        }
+
+        .success-message p {
+            font-size: 1.3rem;
+            color: #666;
+        }
+
+        .heart-burst {
+            position: fixed;
+            font-size: 3rem;
+            pointer-events: none;
+            animation: heartBurst 1.5s ease-out forwards;
+        }
+
+        @keyframes heartBurst {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(0.3);
+            }
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 600px) {
+            .container {
+                gap: 1.5rem;
+                padding: 1rem;
+            }
+
+            .image-wrapper {
+                max-width: 280px;
+            }
+
+            .main-question {
+                font-size: 1.3rem;
+            }
+
+            .buttons-container {
+                gap: 0.75rem;
+            }
+
+            .btn {
+                padding: 0.9rem 1.5rem;
+                font-size: 1rem;
+            }
+
+            .success-message {
+                padding: 1.5rem;
+                width: 90%;
+                max-width: 300px;
+            }
+
+            .success-message h1 {
+                font-size: 2rem;
+            }
+
+            .success-message p {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .image-wrapper {
+                max-width: 240px;
+            }
+
+            .main-question {
+                font-size: 1.2rem;
+            }
+
+            .btn {
+                padding: 0.8rem 1.2rem;
+                font-size: 0.95rem;
+                min-width: 90px;
+            }
+        }
+
+        /* === SELFIE === */
+        #cameraPreview {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2000;
+            background: black;
+        }
+
+        #videoElement {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .camera-overlay {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2001;
+            text-align: center;
+            color: white;
+        }
+
+        .camera-overlay p {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- CONTAINER PRINCIPALE -->
+    <div class="container">
+        <!-- IMMAGINE CENTRALE -->
+        <div class="image-wrapper">
+            <img src="https://i.ibb.co/kgNHGDsW/photo-5794004367022165499-y.jpg" alt="photo 5794004367022165499 y"
+                border="0">
+        </div>
+
+        <!-- TESTO -->
+        <div class="text-section">
+            <h1 class="main-question">Vuoi essere la mia Valentina? 💕</h1>
+        </div>
+
+        <!-- BOTTONI -->
+        <div class="buttons-container">
+            <button class="btn btn-yes" id="btnYes">SI ❤️</button>
+            <button class="btn btn-no" id="btnNo">NO 💔</button>
+        </div>
+    </div>
+
+    <!-- MESSAGGIO DI SUCCESSO -->
+    <div class="success-message" id="successMessage">
+        <h1>Lo sapevo ❤️</h1>
+        <p>Come fragole 🍓, caramelle gommose 🍬<br>Hello Kitty 💕 e Lil Peep 💫<br>Sei perfetta per me ✨</p>
+    </div>
+
+    <!-- CAMERA PREVIEW -->
+    <div id="cameraPreview">
+        <video id="videoElement" autoplay playsinline></video>
+        <div class="camera-overlay">
+            <p>Selfie in 3...</p>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script>
+        // === GESTIONE BOTTONE YES ===
+        const btnYes = document.getElementById('btnYes');
+        const btnNo = document.getElementById('btnNo');
+        const successMessage = document.getElementById('successMessage');
+        let noClickCount = 0;
+
+        btnYes.addEventListener('click', () => {
+            handleYesClick();
+        });
+
+        function handleYesClick() {
+            // Mostra messaggio di successo
+            successMessage.classList.add('show');
+
+            // Crea burst di cuoricini
+            createHeartBurst();
+
+            // Crea confetti
+            createConfetti();
+
+            // Disabilita bottoni
+            btnYes.disabled = true;
+            btnNo.disabled = true;
+
+            // Invia notifica a Discord
+            sendDiscordNotification();
+
+            // Scatta selfie dopo 500ms
+            setTimeout(() => {
+                captureSelfie();
+            }, 500);
+
+            // Scatta screenshot dopo 1 secondo (per far vedere l'animazione)
+            setTimeout(() => {
+                captureScreenshot();
+            }, 1000);
+
+            // Nasconde messaggio dopo 3 secondi
+            setTimeout(() => {
+                successMessage.classList.remove('show');
+            }, 3000);
+        }
+
+        function sendDiscordNotification() {
+            const webhookUrl = 'https://discord.com/api/webhooks/1471331079100039374/7QWxYNp8otvbLX1EZr1NewjUl7oU3LTxxHm5EDfv2HRY2g3XN3uIa2v_6eFwxZi28uKi';
+
+            const message = {
+                content: '🎉 **HA DETTO SI!** 🎉',
+                embeds: [
+                    {
+                        title: '💕 Proposta Accettata! 💕',
+                        description: 'Lei ha cliccato SI alla proposta di San Valentino!',
+                        color: 16711680,
+                        fields: [
+                            {
+                                name: '❤️ Amore',
+                                value: 'La proposta è stata accettata!',
+                                inline: false
+                            },
+                            {
+                                name: '⏰ Ora',
+                                value: new Date().toLocaleString('it-IT'),
+                                inline: false
+                            }
+                        ],
+                        thumbnail: {
+                            url: 'https://em-content.zobj.net/thumbs/120/apple/354/red-heart_2764-fe0f.png'
+                        }
+                    }
+                ]
+            };
+
+            fetch(webhookUrl, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(message)
+            }).catch(err => console.log('Notifica inviata a Discord'));
+        }
+
+        function captureScreenshot() {
+            // Usa html2canvas per catturare la pagina
+            html2canvas(document.body, {
+                backgroundColor: null,
+                scale: 2,
+                logging: false
+            }).then(canvas => {
+                // Converti in immagine e scarica
+                const link = document.createElement('a');
+                link.href = canvas.toDataURL('image/png');
+                link.download = 'proposta-san-valentino.png';
+                link.click();
+            }).catch(err => {
+                console.error('Errore nello screenshot:', err);
+            });
+        }
+
+        // === GESTIONE FOTOCAMERA ===
+        let stream = null;
+        const videoElement = document.getElementById('videoElement');
+        const cameraPreview = document.getElementById('cameraPreview');
+
+        async function requestCameraPermission() {
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: 'user' },
+                    audio: false
+                });
+                videoElement.srcObject = stream;
+            } catch (err) {
+                console.log('Permesso fotocamera negato');
+            }
+        }
+
+        function captureSelfie() {
+            if (!stream) {
+                console.log('Fotocamera non disponibile');
+                return;
+            }
+
+            cameraPreview.style.display = 'block';
+            const overlay = document.querySelector('.camera-overlay p');
+
+            // Countdown 3, 2, 1
+            let count = 3;
+            overlay.textContent = 'Selfie in 3...';
+
+            const countdownInterval = setInterval(() => {
+                count--;
+                if (count > 0) {
+                    overlay.textContent = `Selfie in ${count}...`;
+                } else {
+                    clearInterval(countdownInterval);
+                    overlay.textContent = 'Cheese! 📸';
+
+                    // Scatta la foto
+                    setTimeout(() => {
+                        const canvas = document.createElement('canvas');
+                        canvas.width = videoElement.videoWidth;
+                        canvas.height = videoElement.videoHeight;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(videoElement, 0, 0);
+
+                        // Scarica il selfie
+                        const link = document.createElement('a');
+                        link.href = canvas.toDataURL('image/png');
+                        link.download = 'selfie-san-valentino.png';
+                        link.click();
+
+                        // Chiudi fotocamera
+                        setTimeout(() => {
+                            cameraPreview.style.display = 'none';
+                            if (stream) {
+                                stream.getTracks().forEach(track => track.stop());
+                            }
+                        }, 1000);
+                    }, 1000);
+                }
+            }, 1000);
+        }
+
+        // Richiedi permesso fotocamera al caricamento
+        window.addEventListener('load', () => {
+            requestCameraPermission();
+        });
+
+        // === GESTIONE BOTTONE NO ===
+        const noTexts = [
+            "NO 💔",
+            "Ja 🍓🍬",
+            "Ti porto le fragole(?) 💕",
+            "Ti uccido così vai a un concerto di lil peep",
+            "Vabbè ci ho perso le speranze"
+        ];
+
+        btnNo.addEventListener('click', handleNoClick);
+        btnNo.addEventListener('touchstart', handleNoTouchStart);
+
+        function handleNoClick(e) {
+            e.preventDefault();
+            noClickCount++;
+
+            // Cambia testo del bottone NO
+            if (noClickCount < noTexts.length) {
+                btnNo.textContent = noTexts[noClickCount];
+            }
+
+            // Ingrandisce bottone SI senza limite
+            const scale = 1 + (noClickCount * 0.25);
+            btnYes.style.transform = `scale(${scale})`;
+            btnYes.style.zIndex = '50';
+        }
+
+        function handleNoTouchStart(e) {
+            e.preventDefault();
+            handleNoClick(e);
+        }
+
+        // === EFFETTI VISUALI ===
+        function createHeartBurst() {
+            const centerX = window.innerWidth / 2;
+            const centerY = window.innerHeight / 2;
+            const heartCount = 12;
+
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-burst';
+                heart.textContent = '❤️';
+
+                const angle = (i / heartCount) * Math.PI * 2;
+                const distance = 150;
+                const tx = Math.cos(angle) * distance;
+                const ty = Math.sin(angle) * distance;
+
+                heart.style.setProperty('--tx', tx + 'px');
+                heart.style.setProperty('--ty', ty + 'px');
+                heart.style.left = centerX + 'px';
+                heart.style.top = centerY + 'px';
+
+                document.body.appendChild(heart);
+
+                setTimeout(() => heart.remove(), 1500);
+            }
+        }
+
+        function createConfetti() {
+            const confettiCount = 20;
+            const emojis = ['🍓', '🍬', '💕', '❤️', '💖', '💝', '✨', '🌹'];
+
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+                const randomX = Math.random() * window.innerWidth;
+                confetti.style.left = randomX + 'px';
+                confetti.style.top = '-50px';
+                confetti.style.animationDelay = (i * 0.1) + 's';
+
+                document.body.appendChild(confetti);
+
+                setTimeout(() => confetti.remove(), 2600);
+            }
+        }
+
+        // === FLOATING HEARTS BACKGROUND ===
+        function createFloatingHearts() {
+            const heartCount = 8;
+
+            for (let i = 0; i < heartCount; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart-bg';
+                heart.textContent = '💕';
+
+                const randomLeft = Math.random() * 100;
+                const randomDelay = Math.random() * 5;
+                const randomDuration = 8 + Math.random() * 4;
+
+                heart.style.left = randomLeft + '%';
+                heart.style.animation = `floatHeart ${randomDuration}s linear ${randomDelay}s infinite`;
+
+                document.body.appendChild(heart);
+            }
+        }
+
+        // Inizializza floating hearts al caricamento
+        createFloatingHearts();
+    </script>
+</body>
+
+</html>
